@@ -34,7 +34,7 @@ For global functions and properties defined by the user, the assignable property
 - If the function has multiple parameters, type predicates and assertion signatures must use paramX, where X is the parameter's 1-based position.
 - Primitive parameter notation may not be used with array, union, or intersection types.
 
-For the list of primitive parameter notations, see SIGNATURE-PRIMITIVES.md
+For the list of primitive parameter notations, see [SIGNATURE-PRIMITIVES.md](SIGNATURE-PRIMITIVES.md)
 
 ```ts
 Math.random(): number;
