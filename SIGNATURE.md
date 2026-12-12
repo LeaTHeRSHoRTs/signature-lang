@@ -91,7 +91,7 @@ merge<T, U>(T, U): T & U;
 assert(*value*): asserts value;
 ```
 
-### 4. Return types
+### 4. Return types and functions
 
 Return types are retained as usual in Signature Language, with the exception of `void` and `never` returns.
 - `: void` collapses into `;`
@@ -112,5 +112,3 @@ parse(value: string | number): string;
 merge<T, U>(T, U): T & U;
 assert(*value*): asserts value;
 ```
-
-### 7. Overloads
