@@ -1,0 +1,36 @@
+{
+    "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+    "scopeName": "source.signature",
+    "patterns": [
+        {
+            "name": "support.variable.property.ts",
+            "match": "\\.#\\."
+        },
+        {
+            "match": "(\\+)([^\\s,()]+?)(-)",
+            "captures": {
+                "1": { "name": "punctuation.definition.numeric.signature" },
+                "2": { "name": "variable.parameter.signature" },
+                "3": { "name": "punctuation.definition.numeric.signature" }
+            }
+        },
+        {
+            "match": "(!)([^\\s,()]+?)",
+            "captures": {
+                "1": { "name": "punctuation.definition.boolean.signature" },
+                "2": { "name": "variable.parameter.signature" }
+            }
+        },
+        {
+            "match": "(\")([^\\s,()]+?)(\")",
+            "captures": {
+                "1": { "name": "punctuation.definition.string.signature" },
+                "2": { "name": "variable.parameter.signature" },
+                "3": { "name": "punctuation.definition.string.signature" }
+            }
+        },
+        {
+            "include": "source.ts"
+        }
+    ]
+}
