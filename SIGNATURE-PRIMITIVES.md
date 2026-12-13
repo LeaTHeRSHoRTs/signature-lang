@@ -1,6 +1,6 @@
-# Signature Primitives for JS and TS
+# Signature.Lang Primitives for JS and TS
 
-This file contains the list of signature lang primitive notations
+This file contains the list of Signature.Lang primitive notations
 
 Within the table below, the word 'value' is used to represent where the parameter name is used
 
