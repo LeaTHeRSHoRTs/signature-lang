@@ -3,34 +3,208 @@
     "scopeName": "source.signature",
     "patterns": [
         {
-            "name": "support.variable.property.ts",
-            "match": "\\.#\\."
+            "include": "#signature"
         },
         {
-            "match": "(\\+)([^\\s,()]+?)(-)",
-            "captures": {
-                "1": { "name": "punctuation.definition.numeric.signature" },
-                "2": { "name": "variable.parameter.signature" },
-                "3": { "name": "punctuation.definition.numeric.signature" }
-            }
-        },
-        {
-            "match": "(!)([^\\s,()]+?)",
-            "captures": {
-                "1": { "name": "punctuation.definition.boolean.signature" },
-                "2": { "name": "variable.parameter.signature" }
-            }
-        },
-        {
-            "match": "(\")([^\\s,()]+?)(\")",
-            "captures": {
-                "1": { "name": "punctuation.definition.string.signature" },
-                "2": { "name": "variable.parameter.signature" },
-                "3": { "name": "punctuation.definition.string.signature" }
-            }
-        },
-        {
-            "include": "source.ts"
+            "include": "#ts"
         }
-    ]
+    ],
+    "repository": {
+        "signature": {
+            "patterns": [
+                {
+                    "include": "#prototype"
+                },
+                {
+                    "include": "#functions"
+                },
+                {
+                    "include": "#overloads"
+                },
+                {
+                    "include": "#primitives"
+                }
+            ]
+        },
+        "ts": {
+            "patterns": [
+                {
+                    "include": "source.ts#type"
+                },
+                {
+                    "include": "source.ts#keywords"
+                },
+                {
+                    "include": "source.ts#support-objects"
+                },
+                {
+                    "include": "source.ts#method-declaration"
+                },
+                {
+                    "include": "source.ts#method-declaration-name"
+                }
+            ]
+        },
+        "prototype": {
+            "patterns": [
+                {
+                    "comment": "Hash Prototype Syntax",
+                    "match": "\\.(#)\\.",
+                    "captures": {
+                        "1": {
+                            "name": "keyword.ts"
+                        }
+                    }
+                },
+                {
+                    "comment": "Type Syntax",
+                    "match": "(?<=\\.)(<)([A-Za-z0-9_$][A-Za-z_$]*)(>)(?=\\.)",
+                    "captures": {
+                        "0": {
+                            "name": "meta.type.parameters.ts"
+                        },
+                        "1": {
+                            "name": "punctuation.definition.typeparameters.begin.ts"
+                        },
+                        "2": {
+                            "name": "entity.name.type.ts"
+                        },
+                        "3": {
+                            "name": "punctuation.definition.typeparameters.end.ts"
+                        }
+                    }
+                }
+            ]
+        },
+        "functions": {
+            "patterns": [
+                {
+                    "comment": "Member Function Signature",
+                    "begin": "(?<=\\.)([\\w$]+)(?=\\s*\\()",
+                    "beginCaptures": {
+                        "1": {
+                            "name": "entity.name.function.signature"
+                        }
+                    },
+                    "end": "[;!]$",
+                    "patterns": [
+                        {
+                            "begin": "\\(",
+                            "end": "\\)",
+                            "beginCaptures": {
+                                "0": {
+                                    "name": "punctuation.section.parameters.begin.signature"
+                                }
+                            },
+                            "endCaptures": {
+                                "0": {
+                                    "name": "punctuation.section.parameters.end.signature"
+                                }
+                            },
+                            "patterns": [
+                                {
+                                    "include": "#primitives"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "comment": "Standalone Function Syntax",
+                    "match": "(?<![\\w$])([A-Za-z_$][A-Za-z0-9_$]*)(?=\\s*(?:<[^>]*>)?\\s*\\()",
+                    "captures": {
+                        "1": {
+                            "name": "entity.name.function.ts"
+                        }
+                    }
+                },
+                {
+                    "comment": "Function overload syntax",
+                    "match": "(?<=\\.)([A-Za-z_$][\\w$]*)(?=\\s*(:\\d+)?\\s*\\()",
+                    "captures": {
+                        "1": {
+                            "name": "entity.name.function.ts"
+                        },
+                        "2": {
+                            "name": "keyword.function.overload.colon.signature"
+                        }
+                    }
+                }
+            ]
+        },
+        "overloads": {
+            "patterns": [
+                {
+                    "comment": "Overload Colon Syntax",
+                    "match": "(:)(\\d+)",
+                    "captures": {
+                        "1": {
+                            "name": "punctuation.separator.signature"
+                        },
+                        "2": {
+                            "name": "constant.numeric.signature"
+                        }
+                    }
+                }
+            ]
+        },
+        "primitives": {
+            "patterns": [
+                {
+                    "comment": "Any and Unknown Primitive Syntax",
+                    "match": "(\\*)([A-Za-z_$][A-Za-z0-9_$]*)(\\*)",
+                    "captures": {
+                        "0": {
+                            "name": "meta.any.signature"
+                        },
+                        "1": {
+                            "name": "punctuation.definition.any.signature"
+                        },
+                        "2": {
+                            "name": "variable.parameter.signature"
+                        },
+                        "3": {
+                            "name": "punctuation.definition.any.signature"
+                        }
+                    }
+                },
+                {
+                    "comment": "String Primitive Syntax",
+                    "match": "(\")([A-Za-z_$][A-Za-z0-9_$]*)(\")",
+                    "captures": {
+                        "0": {
+                            "name": "string.quoted.double.signature"
+                        },
+                        "1": {
+                            "name": "punctuation.definition.string.signature"
+                        },
+                        "2": {
+                            "name": "variable.parameter.signature"
+                        },
+                        "3": {
+                            "name": "punctuation.definition.string.signature"
+                        }
+                    }
+                },
+                {
+                    "comment": "Number Primitive Syntax",
+                    "match": "(\\+)([A-Za-z_$][A-Za-z0-9_$]*)(-)",
+                    "captures": {
+                        "0": {
+                            "name": "meta.numeric.signature"
+                        },
+                        "1": {
+                            "name": "punctuation.definition.numeric.signature"
+                        },
+                        "2": {
+                            "name": "variable.parameter.signature"
+                        },
+                        "3": {
+                            "name": "punctuation.definition.numeric.signature"
+                        }
+                    }
+                }
+            ]
+        }
+    }
 }

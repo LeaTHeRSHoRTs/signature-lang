@@ -27,16 +27,14 @@
     ],
     "grammars": [
       {
+        "scopeName": "signature.injection",
+        "path": "./syntaxes/signature-injection.tmLanguage.json",
+        "injectTo": ["source.signature"]
+      },
+      {
         "language": "signature",
         "scopeName": "source.signature",
         "path": "./syntaxes/signature.tmLanguage.json"
-      }
-    ],
-    "themes": [
-      {
-        "label": "Signature Language",
-        "uiTheme": "vs-dark",
-        "path": "./themes/signature-color-theme.json"
       }
     ]
   },

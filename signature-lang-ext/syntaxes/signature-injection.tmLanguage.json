@@ -1,0 +1,20 @@
+{
+    "scopeName": "signature.injection",
+    "injectionSelector": "L:source.signature",
+    "patterns": [
+        {
+            "match": "(:)(\\d+)",
+            "captures": {
+                "1": { "name": "punctuation.separator.signature" },
+                "2": { "name": "constant.numeric.signature" }
+            }
+        },
+        {
+            "match": "\"([^\"\\n]+)\"",
+            "captures": {
+                "0": { "name": "string.quoted.double.signature" },
+                "1": { "name": "variable.parameter.signature" }
+            }
+        }
+    ]
+}
