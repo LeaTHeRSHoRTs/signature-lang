@@ -27,11 +27,6 @@
     ],
     "grammars": [
       {
-        "scopeName": "signature.injection",
-        "path": "./syntaxes/signature-injection.tmLanguage.json",
-        "injectTo": ["source.signature"]
-      },
-      {
         "language": "signature",
         "scopeName": "source.signature",
         "path": "./syntaxes/signature.tmLanguage.json"
