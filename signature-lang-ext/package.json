@@ -2,7 +2,7 @@
     "name": "signature-lang",
     "displayName": "Signature.Lang",
     "description": "Signature.Lang support for VSCode",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "type": "module",
     "engines": {
         "vscode": "^1.149.0"
