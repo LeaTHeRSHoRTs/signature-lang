@@ -23,6 +23,9 @@
                 },
                 {
                     "include": "#primitives"
+                },
+                {
+                    "include": "#types"
                 }
             ]
         },
@@ -32,16 +35,7 @@
                     "include": "source.ts#type"
                 },
                 {
-                    "include": "source.ts#keywords"
-                },
-                {
                     "include": "source.ts#support-objects"
-                },
-                {
-                    "include": "source.ts#method-declaration"
-                },
-                {
-                    "include": "source.ts#method-declaration-name"
                 }
             ]
         },
@@ -49,38 +43,44 @@
             "patterns": [
                 {
                     "comment": "Hash Prototype Syntax",
-                    "match": "\\.(#)\\.",
+                    "match": "(?<=\\.)(#)(?=\\.)",
                     "captures": {
+                        "0": {
+                            "name": "keyword.operator.signature"
+                        },
                         "1": {
-                            "name": "keyword.ts"
+                            "name": "keyword.signature"
                         }
                     }
                 },
                 {
                     "comment": "Type Syntax",
-                    "match": "(?<=\\.)(<)([A-Za-z0-9_$][A-Za-z_$]*)(>)(?=\\.)",
-                    "captures": {
-                        "0": {
-                            "name": "meta.type.parameters.ts"
-                        },
+                    "begin": "(?<=\\.)(<)",
+                    "beginCaptures": {
                         "1": {
                             "name": "punctuation.definition.typeparameters.begin.ts"
-                        },
-                        "2": {
-                            "name": "entity.name.type.ts"
-                        },
-                        "3": {
+                        }
+                    },
+                    "end": "(>)",
+                    "endCaptures": {
+                        "1": {
                             "name": "punctuation.definition.typeparameters.end.ts"
                         }
-                    }
+                    },
+                    "name": "meta.type.parameters.ts",
+                    "patterns": [
+                        {
+                            "include": "source.ts#type"
+                        }
+                    ]
                 }
             ]
         },
         "functions": {
             "patterns": [
                 {
-                    "comment": "Member Function Signature",
-                    "begin": "(?<=\\.)([\\w$]+)(?=\\s*\\()",
+                    "comment": "Function Signature",
+                    "begin": "(?<![\\w$])([\\w$]+)(?=\\s*(?:<[^>]*>)?\\s*\\()",
                     "beginCaptures": {
                         "1": {
                             "name": "entity.name.function.signature"
@@ -88,6 +88,12 @@
                     },
                     "end": "[;!]$",
                     "patterns": [
+                        {
+                            "include": "source.ts#type-parameters"
+                        },
+                        {
+                            "include": "source.ts#type-predicate-operator"
+                        },
                         {
                             "begin": "\\(",
                             "end": "\\)",
@@ -104,19 +110,16 @@
                             "patterns": [
                                 {
                                     "include": "#primitives"
+                                },
+                                {
+                                    "include": "source.ts#type"
                                 }
                             ]
+                        },
+                        {
+                            "include": "#types"
                         }
                     ]
-                },
-                {
-                    "comment": "Standalone Function Syntax",
-                    "match": "(?<![\\w$])([A-Za-z_$][A-Za-z0-9_$]*)(?=\\s*(?:<[^>]*>)?\\s*\\()",
-                    "captures": {
-                        "1": {
-                            "name": "entity.name.function.ts"
-                        }
-                    }
                 },
                 {
                     "comment": "Function overload syntax",
@@ -152,7 +155,7 @@
             "patterns": [
                 {
                     "comment": "Any and Unknown Primitive Syntax",
-                    "match": "(\\*)([A-Za-z_$][A-Za-z0-9_$]*)(\\*)",
+                    "match": "(\\*)([\\w_$][\\w0-9_$]*)(\\*)",
                     "captures": {
                         "0": {
                             "name": "meta.any.signature"
@@ -170,7 +173,7 @@
                 },
                 {
                     "comment": "String Primitive Syntax",
-                    "match": "(\")([A-Za-z_$][A-Za-z0-9_$]*)(\")",
+                    "match": "(\")([\\w_$][\\w0-9_$]*)(\")",
                     "captures": {
                         "0": {
                             "name": "string.quoted.double.signature"
@@ -188,7 +191,7 @@
                 },
                 {
                     "comment": "Number Primitive Syntax",
-                    "match": "(\\+)([A-Za-z_$][A-Za-z0-9_$]*)(-)",
+                    "match": "(\\+)([\\w_$][\\w0-9_$]*)(-)",
                     "captures": {
                         "0": {
                             "name": "meta.numeric.signature"
@@ -203,6 +206,40 @@
                             "name": "punctuation.definition.numeric.signature"
                         }
                     }
+                },
+                {
+                    "comment": "Marked Parameters",
+                    "match": "([\\w$][\\w\\d$]*)(\\s*:\\s*)([\\w$][\\w\\d$]*)",
+                    "captures": {
+                        "1": {
+                            "name": "variable.parameter.signature"
+                        },
+                        "2": {
+                            "name": "meta.parameter.type.variable.relationship.signature"
+                        },
+                        "3": {
+                            "name": "entity.name.type.signature"
+                        }
+                    }
+                }
+            ]
+        },
+        "types": {
+            "patterns": [
+                {
+                    "comment": "Return Types",
+                    "begin": "(?<=\\))(:)\\s*",
+                    "beginCaptures": {
+                        "1": {
+                            "name": "punctuation.separator.return-type.signature"
+                        }
+                    },
+                    "end": "(?=;|!|$)",
+                    "patterns": [
+                        {
+                            "include": "source.ts#type"
+                        }
+                    ]
                 }
             ]
         }

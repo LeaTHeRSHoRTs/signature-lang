@@ -1,58 +1,59 @@
 {
-  "name": "signature-lang",
-  "displayName": "Signature.Lang",
-  "description": "Signature.Lang support for VSCode",
-  "version": "0.0.1",
-  "engines": {
-    "vscode": "^1.149.0"
-  },
-  "categories": [
-    "Other"
-  ],
-  "activationEvents": [],
-  "main": "./out/extension.js",
-  "contributes": {
-    "languages": [
-      {
-        "id": "signature",
-        "aliases": [
-          "Signature Language",
-          "signature"
-        ],
-        "extensions": [
-          ".d.sig"
-        ],
-        "configuration": "./language-configuration.json"
-      }
+    "name": "signature-lang",
+    "displayName": "Signature.Lang",
+    "description": "Signature.Lang support for VSCode",
+    "version": "1.0.0",
+    "type": "module",
+    "engines": {
+        "vscode": "^1.149.0"
+    },
+    "categories": [
+        "Other"
     ],
-    "grammars": [
-      {
-        "language": "signature",
-        "scopeName": "source.signature",
-        "path": "./syntaxes/signature.tmLanguage.json"
-      }
-    ]
-  },
-  "scripts": {
-    "vscode:prepublish": "npm run compile",
-    "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./",
-    "pretest": "npm run compile && npm run lint",
-    "lint": "eslint src",
-    "test": "vscode-test"
-  },
-  "devDependencies": {
-    "@types/vscode": "^1.150.0",
-    "@types/mocha": "^10.0.10",
-    "@types/node": "24.x",
-    "typescript-eslint": "^8.61.1",
-    "eslint": "^10.5.0",
-    "typescript": "^6.0.3",
-    "@vscode/test-cli": "^0.0.15",
-    "@vscode/test-electron": "^3.0.0"
-  },
-  "overrides": {
-    "diff": "^8.0.4",
-    "serialize-javascript": "^7.0.6"
-  }
+    "activationEvents": [],
+    "main": "./out/extension.js",
+    "contributes": {
+        "languages": [
+            {
+                "id": "signature",
+                "aliases": [
+                    "Signature Language",
+                    "signature"
+                ],
+                "extensions": [
+                    ".d.sig"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "signature",
+                "scopeName": "source.signature",
+                "path": "./syntaxes/signature.tmLanguage.json"
+            }
+        ]
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "pretest": "npm run compile && npm run lint",
+        "lint": "oxlint src",
+        "test": "vscode-test"
+    },
+    "devDependencies": {
+        "@types/mocha": "^10.0.10",
+        "@types/node": "24.x",
+        "@types/vscode": "^1.150.0",
+        "@vscode/test-cli": "^0.0.15",
+        "@vscode/test-electron": "^3.0.0",
+        "oxlint": "^1.98.0",
+        "typescript": "^6.0.3",
+        "typescript-eslint": "^8.61.1"
+    },
+    "overrides": {
+        "diff": "^8.0.4",
+        "serialize-javascript": "^7.0.6"
+    }
 }
